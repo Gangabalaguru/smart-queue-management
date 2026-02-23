@@ -10,6 +10,9 @@ import LiveQueue from "./pages/LiveQueue";
 import QRCodePage from "./pages/QRCodePage";
 import TokenHistory from "./pages/TokenHistory";
 import TrackToken from "./pages/TrackToken";
+import AdminQueue from "./pages/AdminQueue";
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminLogin from "./pages/AdminLogin";
 
 function App() {
   return (
@@ -29,6 +32,9 @@ function App() {
           <Route path="/qr" element={<QRCodePage/>}/>
           <Route path="/history" element={<TokenHistory/>}/>
           <Route path="/track" element={<TrackToken />} />
+          <Route path="/admin-queue" element={<AdminQueue/>}/>
+          <Route path="/admin-dashboard" element={<AdminDashboard/>}/>
+          <Route path="/admin-login" element={<AdminLogin/>}/>
         </Routes>
       </div>
 
