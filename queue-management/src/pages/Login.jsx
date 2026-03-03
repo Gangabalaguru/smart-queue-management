@@ -1,12 +1,16 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
 
 const Login = () => {
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    username: "",
+    email: "",
     password: ""
   });
+
+  const [error, setError] = useState("");
 
   const handleChange = (e) => {
     setFormData({
@@ -15,15 +19,30 @@ const Login = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log(formData);
+    setError("");
+
+    try {
+      const res = await axios.post(
+        "http://localhost:5000/login",
+        formData
+      );
+
+      localStorage.setItem("token", res.data.token);
+      localStorage.setItem("userEmail", res.data.user.email);
+      localStorage.setItem("userName", res.data.user.name);
+
+      navigate("/user-dashboard");
+
+    } catch (err) {
+      setError(err.response?.data?.message || "Login Failed");
+    }
   };
 
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
-
-      <div className="w-full max-w-md bg-white p-8 sm:p-10 rounded-2xl shadow-lg">
+      <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg">
 
         <h2 className="text-3xl font-bold text-center text-indigo-600 mb-8">
           Login
@@ -31,56 +50,38 @@ const Login = () => {
 
         <form onSubmit={handleSubmit} className="space-y-6">
 
-          {/* Username */}
-          <div>
-            <label className="block text-gray-700 mb-2 font-medium">
-              Username
-            </label>
-            <input
-              type="text"
-              name="username"
-              value={formData.username}
-              onChange={handleChange}
-              placeholder="Enter your username"
-              className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400"
-              required
-            />
-          </div>
+          <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            onChange={handleChange}
+            required
+            className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-indigo-400"
+          />
 
-          {/* Password */}
-          <div>
-            <label className="block text-gray-700 mb-2 font-medium">
-              Password
-            </label>
-            <input
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              placeholder="Enter your password"
-              className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400"
-              required
-            />
-          </div>
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            onChange={handleChange}
+            required
+            className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-indigo-400"
+          />
 
-          {/* Login Button */}
-          <button
-            type="submit"
-            className="w-full bg-indigo-500 text-white py-3 rounded-lg hover:bg-indigo-600 transition font-semibold"
-          >
+          {error && (
+            <p className="text-red-500 text-sm text-center">{error}</p>
+          )}
+
+          <button className="w-full bg-indigo-500 text-white py-3 rounded-lg hover:bg-indigo-600 transition">
             Login
           </button>
 
         </form>
 
-        {/* Sign In */}
         <p className="text-center mt-6 text-gray-600">
           New user?{" "}
-          <Link 
-            to="/register"
-            className="text-indigo-600 font-semibold hover:underline"
-          >
-            Sign In
+          <Link to="/register" className="text-indigo-600 font-semibold">
+            Register
           </Link>
         </p>
 

@@ -1,102 +1,155 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Landing = () => {
+  const navigate = useNavigate();
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userName, setUserName] = useState("");
+
+  useEffect(() => {
+    const storedToken = localStorage.getItem("token");
+    const storedName = localStorage.getItem("userName");
+
+    if (storedToken) {
+      setIsLoggedIn(true);
+      setUserName(storedName || "");
+    } else {
+      setIsLoggedIn(false);
+    }
+  }, []); // ✅ stable dependency (fixes your error)
+
+  const handleFeatureClick = (route) => {
+    const token = localStorage.getItem("token");
+
+    if (token) {
+      navigate(route);
+    } else {
+      navigate("/login");
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen flex flex-col bg-gray-50 pt-32">
 
-      {/* Hero Section */}
-      <section className="flex flex-col md:flex-row items-center justify-between px-16 py-24">
-        
-        {/* Left Content */}
-        <div className="md:w-1/2">
-          <h1 className="text-5xl font-bold text-blue-700 leading-tight">
-            Smart & Efficient <br />
-            Queue Management
-          </h1>
+      {/* Main Content */}
+      <div className="flex-grow">
 
-          <p className="mt-6 text-gray-600 text-lg">
-            Reduce waiting time, eliminate overcrowding, and improve
-            customer satisfaction with our real-time digital token system.
-          </p>
+        {/* ================= HERO SECTION ================= */}
+        <section className="flex flex-col md:flex-row items-center justify-between px-8 md:px-16 py-16">
 
-          <div className="mt-8 flex gap-6">
-            <Link
-              to="/token"
-              className="border border-blue-600 text-blue-600 px-6 py-3 rounded-lg hover:bg-blue-50 transition"
-              >
-              Get Your Token
-            </Link>
+          {/* Left Content */}
+          <div className="md:w-1/2">
+            {isLoggedIn ? (
+              <>
+                <h1 className="text-4xl md:text-5xl font-bold text-blue-700 leading-tight">
+                  Welcome Back, {userName} 👋
+                </h1>
 
-            <Link
-              to="/admin-login"
-              className="border border-blue-600 text-blue-600 px-6 py-3 rounded-lg hover:bg-blue-50 transition"
-            >
-              Admin Login
-            </Link>
+                <p className="mt-6 text-gray-600 text-lg">
+                  Track your queue status and manage your tokens easily from your dashboard.
+                </p>
+
+                <div className="mt-8">
+                  <button
+                    onClick={() => navigate("/user-dashboard")}
+                    className="border border-blue-600 text-blue-600 px-6 py-3 rounded-lg hover:bg-blue-50 transition"
+                  >
+                    Go To Dashboard
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <h1 className="text-4xl md:text-5xl font-bold text-blue-700 leading-tight">
+                  Smart & Efficient <br />
+                  Queue Management
+                </h1>
+
+                <p className="mt-6 text-gray-600 text-lg">
+                  Reduce waiting time, eliminate overcrowding, and improve
+                  customer satisfaction with our real-time digital token system.
+                </p>
+
+                <div className="mt-8">
+                  <button
+                    onClick={() => navigate("/login")}
+                    className="border border-blue-600 text-blue-600 px-6 py-3 rounded-lg hover:bg-blue-50 transition"
+                  >
+                    Get Started
+                  </button>
+                </div>
+              </>
+            )}
           </div>
-        </div>
 
-        {/* Right Image Section */}
-        <div className="md:w-1/2 mt-12 md:mt-0 flex justify-center">
-          <img
-            src="https://www.pickcel.com/blog/images/what-is-a-queue-management-system-for-hospitals.jpg"
-            alt="Queue Illustration"
-            className="w-96  h-96"
-          />
-        </div>
-      </section>
+          {/* Right Image */}
+          <div className="md:w-1/2 mt-12 md:mt-0 flex justify-center items-center">
+            <div className="relative group">
+              <div className="absolute -inset-4 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-3xl blur-2xl opacity-20 group-hover:opacity-30 transition duration-500"></div>
 
-      {/* Features Section */}
-      {/* Features Section */}
-<section className="bg-white py-20 px-16">
-  <h2 className="text-3xl font-bold text-center text-blue-700 mb-16">
-    Key Features
-  </h2>
+              <img
+                src="https://www.pickcel.com/blog/images/what-is-a-queue-management-system-for-hospitals.jpg"
+                alt="Queue Illustration"
+                className="relative w-full max-w-md lg:max-w-lg rounded-3xl shadow-2xl object-cover transform group-hover:scale-105 transition duration-500"
+              />
+            </div>
+          </div>
 
-  <div className="grid md:grid-cols-3 gap-10">
+        </section>
 
-    {/* Digital Token System */}
-    <Link to="/track">
-      <div className="bg-gray-50 p-8 rounded-xl shadow-md hover:shadow-xl transition cursor-pointer hover:scale-105">
-        <h3 className="text-xl font-semibold text-blue-600 mb-4">
-          Digital Token System
-        </h3>
-        <p className="text-gray-600">
-          Track your token in real-time and monitor your queue position.
-        </p>
+        {/* ================= FEATURES (Only When Logged In) ================= */}
+        {isLoggedIn && (
+          <section className="bg-white py-20 px-8 md:px-16">
+            <h2 className="text-3xl font-bold text-center text-blue-700 mb-16">
+              Key Features
+            </h2>
+
+            <div className="grid md:grid-cols-3 gap-10">
+
+              <div
+                onClick={() => handleFeatureClick("/track")}
+                className="bg-gray-50 p-8 rounded-xl shadow-md hover:shadow-xl transition hover:scale-105 cursor-pointer"
+              >
+                <h3 className="text-xl font-semibold text-blue-600 mb-4">
+                  Digital Token System
+                </h3>
+                <p className="text-gray-600">
+                  Track your token in real-time and monitor your queue position.
+                </p>
+              </div>
+
+              <div
+                onClick={() => handleFeatureClick("/live")}
+                className="bg-gray-50 p-8 rounded-xl shadow-md hover:shadow-xl transition hover:scale-105 cursor-pointer"
+              >
+                <h3 className="text-xl font-semibold text-blue-600 mb-4">
+                  Live Queue Updates
+                </h3>
+                <p className="text-gray-600">
+                  Monitor the currently serving token instantly.
+                </p>
+              </div>
+
+              <div
+                onClick={() => handleFeatureClick("/history")}
+                className="bg-gray-50 p-8 rounded-xl shadow-md hover:shadow-xl transition hover:scale-105 cursor-pointer"
+              >
+                <h3 className="text-xl font-semibold text-blue-600 mb-4">
+                  Token History
+                </h3>
+                <p className="text-gray-600">
+                  View all your previously generated tokens and visit history.
+                </p>
+              </div>
+
+            </div>
+          </section>
+        )}
+
       </div>
-    </Link>
 
-    {/* Live Notifications */}
-    <Link to="/notific">
-      <div className="bg-gray-50 p-8 rounded-xl shadow-md hover:shadow-xl transition cursor-pointer hover:scale-105">
-        <h3 className="text-xl font-semibold text-blue-600 mb-4">
-          Live Notifications
-        </h3>
-        <p className="text-gray-600">
-          Get notified when your turn is approaching.
-        </p>
-      </div>
-    </Link>
-
-    {/* Token History */}
-    <Link to="/history">
-      <div className="bg-gray-50 p-8 rounded-xl shadow-md hover:shadow-xl transition cursor-pointer hover:scale-105">
-        <h3 className="text-xl font-semibold text-blue-600 mb-4">
-          Token History
-        </h3>
-        <p className="text-gray-600">
-          View your previously generated tokens and visit history.
-        </p>
-      </div>
-    </Link>
-
-  </div>
-</section>
-
-      {/* Footer */}
-      <footer className="bg-blue-600 text-white text-center py-6 mt-10">
+      {/* ================= FOOTER ================= */}
+      <footer className="bg-blue-600 text-white text-center py-7">
         ©{new Date().getFullYear()} SmartQueue Management System | All Rights Reserved
       </footer>
 

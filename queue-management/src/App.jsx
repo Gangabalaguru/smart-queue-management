@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Landing from "./pages/Landing";
 import Navbar from "./components/Navbar";
 import Login from "./pages/Login";
@@ -13,31 +13,148 @@ import TrackToken from "./pages/TrackToken";
 import AdminQueue from "./pages/AdminQueue";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminLogin from "./pages/AdminLogin";
+import UserDashboard from "./pages/UserDashboard";
+import GenerateToken from "./pages/GenerateToken";
+
+/* =========================
+   Protected Route - User
+========================= */
+const ProtectedRoute = ({ children }) => {
+  const token = localStorage.getItem("token");
+  return token ? children : <Navigate to="/login" />;
+};
+
+/* =========================
+   Protected Route - Admin
+========================= */
+const AdminProtectedRoute = ({ children }) => {
+  const adminToken = localStorage.getItem("adminToken");
+  return adminToken ? children : <Navigate to="/admin-login" />;
+};
+
+/* =========================
+   Layout Wrapper (Hide Navbar on Auth Pages)
+========================= */
+const Layout = ({ children }) => {
+  const location = useLocation();
+
+  const hideNavbarRoutes = ["/login", "/register", "/admin-login"];
+
+  return (
+    <>
+      {!hideNavbarRoutes.includes(location.pathname) && <Navbar />}
+      {children}
+    </>
+  );
+};
 
 function App() {
   return (
     <BrowserRouter>
-      <Navbar />
-
-      
-      <div >
+      <Layout>
         <Routes>
-          <Route path="/" element={<Landing />} />
-          <Route path="/login" element={<Login/>}/>
-          <Route path="/register" element={<Register/>}/>
-          <Route path="/help" element={<Help/>} />
-          <Route path="/token" element={<Token/>}/>
-          <Route path="/waiting" element={<WaitingTime/>}/>
-          <Route path="/live" element={<LiveQueue/>}/>
-          <Route path="/qr" element={<QRCodePage/>}/>
-          <Route path="/history" element={<TokenHistory/>}/>
-          <Route path="/track" element={<TrackToken />} />
-          <Route path="/admin-queue" element={<AdminQueue/>}/>
-          <Route path="/admin-dashboard" element={<AdminDashboard/>}/>
-          <Route path="/admin-login" element={<AdminLogin/>}/>
-        </Routes>
-      </div>
 
+          {/* Public Routes */}
+          <Route path="/" element={<Landing />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/admin-login" element={<AdminLogin />} />
+          <Route path="/help" element={<Help />} />
+
+          {/* User Protected Routes */}
+          <Route
+            path="/user-dashboard"
+            element={
+              <ProtectedRoute>
+                <UserDashboard />
+              </ProtectedRoute>
+            }
+          />
+
+           <Route
+            path="/tokens"
+            element={
+              <ProtectedRoute>
+                <GenerateToken/>
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/token"
+            element={
+              <ProtectedRoute>
+                <Token />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/waiting"
+            element={
+              <ProtectedRoute>
+                <WaitingTime />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/live"
+            element={
+              <ProtectedRoute>
+                <LiveQueue />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/qr"
+            element={
+              <ProtectedRoute>
+                <QRCodePage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/history"
+            element={
+              <ProtectedRoute>
+                <TokenHistory />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/track"
+            element={
+              <ProtectedRoute>
+                <TrackToken />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Admin Protected Routes */}
+          <Route
+            path="/admin-queue"
+            element={
+              <AdminProtectedRoute>
+                <AdminQueue />
+              </AdminProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin-dashboard"
+            element={
+              <AdminProtectedRoute>
+                <AdminDashboard />
+              </AdminProtectedRoute>
+            }
+          />
+
+        </Routes>
+      </Layout>
     </BrowserRouter>
   );
 }

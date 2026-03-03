@@ -7,6 +7,7 @@ const AdminLogin = () => {
     password: ""
   });
 
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -18,16 +19,16 @@ const AdminLogin = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setError("");
 
-    // Simple hardcoded admin check
     if (
       formData.email === "admin@queue.com" &&
-      formData.password === "admin123"
+      formData.password === "Admin123"
     ) {
-      localStorage.setItem("adminAuth", "true");
+      localStorage.setItem("adminToken", "true");
       navigate("/admin-dashboard");
     } else {
-      alert("Invalid Credentials");
+      setError("Invalid Credentials");
     }
   };
 
@@ -39,6 +40,7 @@ const AdminLogin = () => {
         </h2>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+
           <input
             type="email"
             name="email"
@@ -57,12 +59,17 @@ const AdminLogin = () => {
             required
           />
 
+          {error && (
+            <p className="text-red-500 text-sm text-center">{error}</p>
+          )}
+
           <button
             type="submit"
             className="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition"
           >
             Login
           </button>
+
         </form>
       </div>
     </div>

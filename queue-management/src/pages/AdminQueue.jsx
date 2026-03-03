@@ -9,7 +9,7 @@ const AdminQueue = () => {
 
   // ✅ Protect Route
   useEffect(() => {
-    const isAuth = localStorage.getItem("adminAuth");
+    const isAuth = localStorage.getItem("adminToken");
     if (isAuth !== "true") {
       navigate("/admin-login");
     }
