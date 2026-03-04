@@ -32,12 +32,12 @@ const UserDashboard = () => {
       };
 
       const statusRes = await axios.get(
-  "http://localhost:5000/queue-status",
+  "http://localhost:5000/api/token/queue-status",
   config
 );
 
 const historyRes = await axios.get(
-  "http://localhost:5000/user-history",
+  "http://localhost:5000/api/token/user-history",
   config
 );
 

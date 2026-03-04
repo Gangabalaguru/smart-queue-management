@@ -25,7 +25,7 @@ const Login = () => {
 
     try {
       const res = await axios.post(
-        "http://localhost:5000/login",
+        "http://localhost:5000/api/auth/login",
         formData
       );
 
@@ -81,7 +81,7 @@ const Login = () => {
         <p className="text-center mt-6 text-gray-600">
           New user?{" "}
           <Link to="/register" className="text-indigo-600 font-semibold">
-            Register
+            Sign Up
           </Link>
         </p>
 
