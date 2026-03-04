@@ -1,9 +1,11 @@
-const express = require("express");
+// routes/tokenRoutes.js
+import express from "express";
+import { protect } from "../middleware/authMiddleware.js"; // named export
+import { generateToken } from "../controllers/tokenController.js"; // named export
+
 const router = express.Router();
 
-const authMiddleware = require("../middleware/authMiddleware");
-const { generateToken } = require("../controllers/tokenController");
+// Protected route: generate token
+router.post("/generate-token", protect, generateToken);
 
-router.post("/generate-token", authMiddleware, generateToken);
-
-module.exports = router;
+export default router;
