@@ -15,6 +15,8 @@ import AdminDashboard from "./pages/AdminDashboard";
 import AdminLogin from "./pages/AdminLogin";
 import UserDashboard from "./pages/UserDashboard";
 import GenerateToken from "./pages/GenerateToken";
+import Entry from "./pages/entrypage";
+import AdminRegister from "./pages/adlogin";
 
 /* =========================
    Protected Route - User
@@ -59,6 +61,7 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/admin-login" element={<AdminLogin />} />
+          
           <Route path="/help" element={<Help />} />
 
           {/* User Protected Routes */}
@@ -152,6 +155,8 @@ function App() {
               </AdminProtectedRoute>
             }
           />
+          <Route path="/entry" element={<Entry />} />
+          <Route path="/admin-register" element={<AdminRegister/>} />
 
         </Routes>
       </Layout>
