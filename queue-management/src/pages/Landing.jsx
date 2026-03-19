@@ -35,7 +35,7 @@ const Landing = () => {
       <div className="flex-grow">
 
         {/* ================= HERO SECTION ================= */}
-        <section className="flex flex-col md:flex-row items-center justify-between px-8 md:px-16 py-16">
+        <section className="flex flex-col md:flex-row items-center justify-between px-8 md:px-16 py-28">
 
           {/* Left Content */}
           <div className="md:w-1/2">
@@ -105,29 +105,41 @@ const Landing = () => {
             </h2>
 
             <div className="grid md:grid-cols-3 gap-10">
-
               <div
-                onClick={() => handleFeatureClick("/track")}
-                className="bg-gray-50 p-8 rounded-xl shadow-md hover:shadow-xl transition hover:scale-105 cursor-pointer"
-              >
-                <h3 className="text-xl font-semibold text-blue-600 mb-4">
-                  Digital Token System
-                </h3>
-                <p className="text-gray-600">
-                  Track your token in real-time and monitor your queue position.
-                </p>
-              </div>
+  onClick={() => handleFeatureClick("/track")}
+  className="bg-gray-50 p-8 rounded-xl shadow-md hover:shadow-xl transition hover:scale-105 cursor-pointer"
+>
+  <h3 className="text-xl font-semibold text-blue-600 mb-3">
+    Live Queue Monitor
+  </h3>
+
+  <p className="text-gray-600 text-sm leading-relaxed">
+   
+View real-time queue updates with auto-refresh and stay updated on current token movement.
+  </p>
+
+  <div className="mt-5 inline-block bg-indigo-100 text-indigo-600 text-xs px-3 py-1 rounded-full">
+    Live Progress
+  </div>
+</div>
+
+      
+
 
               <div
                 onClick={() => handleFeatureClick("/live")}
                 className="bg-gray-50 p-8 rounded-xl shadow-md hover:shadow-xl transition hover:scale-105 cursor-pointer"
               >
                 <h3 className="text-xl font-semibold text-blue-600 mb-4">
-                  Live Queue Updates
+                  Smart Queue Tracker
                 </h3>
                 <p className="text-gray-600">
-                  Monitor the currently serving token instantly.
+                  Smart Queue Tracker
+Track your position with a visual progress bar and get insights on your waiting time.
                 </p>
+                <div className="mt-5 inline-block bg-indigo-100 text-indigo-600 text-xs px-3 py-1 rounded-full">
+    Live Tracking
+  </div>
               </div>
 
               <div
@@ -140,6 +152,9 @@ const Landing = () => {
                 <p className="text-gray-600">
                   View all your previously generated tokens and visit history.
                 </p>
+                <div className="mt-5 inline-block bg-indigo-100 text-indigo-600 text-xs px-3 py-1 rounded-full">
+    Token History
+  </div>
               </div>
 
             </div>

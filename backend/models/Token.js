@@ -1,22 +1,19 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
-const TokenSchema = new mongoose.Schema({
+const tokenSchema = new mongoose.Schema({
   tokenNumber: Number,
-  serviceType: {
-    type: String,
-    enum: ["hospital", "government", "ration-shop"]
-  },
-  location: String,
-  purpose: String,
+  shopLocation: String,
+  timeSlot: String, // ✅ IMPORTANT
   user: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User"
   },
+  userName: String,
+  userEmail: String,
   status: {
     type: String,
-    enum: ["waiting", "completed", "cancelled"],
     default: "waiting"
   }
 }, { timestamps: true });
 
-module.exports = mongoose.model("Token", TokenSchema);
+export default mongoose.model("Token", tokenSchema);

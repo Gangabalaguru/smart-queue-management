@@ -1,11 +1,12 @@
-// routes/tokenRoutes.js
 import express from "express";
-import { protect } from "../middleware/authMiddleware.js"; // named export
-import { generateToken } from "../controllers/tokenController.js"; // named export
+import { authenticateUser } from "../middleware/authMiddleware.js";
+import { generateToken, getQueueStatus, getUserHistory,cancelToken } from "../controllers/tokenController.js";
+
 
 const router = express.Router();
 
-// Protected route: generate token
-router.post("/generate-token", protect, generateToken);
-
+router.post("/generate-token", authenticateUser, generateToken);
+router.get("/queue-status", authenticateUser, getQueueStatus);
+router.get("/user-history", authenticateUser, getUserHistory);
+router.put("/cancel-token", authenticateUser, cancelToken);
 export default router;

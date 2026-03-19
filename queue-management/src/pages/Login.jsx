@@ -33,7 +33,7 @@ const Login = () => {
       localStorage.setItem("userEmail", res.data.user.email);
       localStorage.setItem("userName", res.data.user.name);
 
-      navigate("/user-dashboard");
+      navigate("/");
 
     } catch (err) {
       setError(err.response?.data?.message || "Login Failed");

@@ -35,15 +35,13 @@ const Register = () => {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:5000/register",
+        "http://localhost:5000/api/auth/register",
         {
           name: formData.name,
           email: formData.email,
           password: formData.password
         }
       );
-
-      alert(response.data.message);
       navigate("/login");
 
     } catch (err) {

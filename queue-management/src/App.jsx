@@ -5,9 +5,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Help from "./pages/Help";
 import Token from "./pages/Token";
-import WaitingTime from "./pages/WaitingTime";
 import LiveQueue from "./pages/LiveQueue";
-import QRCodePage from "./pages/QRCodePage";
 import TokenHistory from "./pages/TokenHistory";
 import TrackToken from "./pages/TrackToken";
 import AdminQueue from "./pages/AdminQueue";
@@ -75,7 +73,7 @@ function App() {
           />
 
            <Route
-            path="/tokens"
+            path="/generate-token"
             element={
               <ProtectedRoute>
                 <GenerateToken/>
@@ -92,14 +90,7 @@ function App() {
             }
           />
 
-          <Route
-            path="/waiting"
-            element={
-              <ProtectedRoute>
-                <WaitingTime />
-              </ProtectedRoute>
-            }
-          />
+         
 
           <Route
             path="/live"
@@ -110,14 +101,6 @@ function App() {
             }
           />
 
-          <Route
-            path="/qr"
-            element={
-              <ProtectedRoute>
-                <QRCodePage />
-              </ProtectedRoute>
-            }
-          />
 
           <Route
             path="/history"
